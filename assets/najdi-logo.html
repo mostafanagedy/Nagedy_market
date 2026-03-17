@@ -1,0 +1,159 @@
+<!--
+  File: assets/Nagedy-logo.html
+  Purpose: Standalone, accessible Nagedy logo (SVG + wordmark) ready for plain HTML usage.
+  Notes:
+    - Tweak size by changing the SVG width/height attributes.
+    - Tweak colors using the CSS variables or provided modifier classes.
+    - Screen-reader friendly with accessible labels and role attributes.
+-->
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Nagedy Logo HTML</title>
+    <style>
+      :root {
+        --Nagedy-gold: #f4a100;
+        --Nagedy-purple: #3b1bb3;
+        --Nagedy-purple-dark: #2a1596;
+        --Nagedy-white: #ffffff;
+        --Nagedy-text: currentColor;
+      }
+
+      .Nagedy-logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 800;
+        letter-spacing: -0.015em;
+        color: var(--Nagedy-text);
+        text-decoration: none;
+      }
+
+      .Nagedy-logo svg {
+        display: block;
+      }
+
+      .Nagedy-logo__text {
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      }
+
+      .Nagedy-logo__icon [data-fill] {
+        fill: var(--Nagedy-gold);
+      }
+
+      .Nagedy-logo--gold .Nagedy-logo__icon [data-fill] {
+        fill: var(--Nagedy-gold);
+      }
+
+      .Nagedy-logo--purple .Nagedy-logo__icon [data-fill] {
+        fill: var(--Nagedy-purple);
+      }
+
+      .Nagedy-logo--invert {
+        --Nagedy-text: #ffffff;
+      }
+
+      .Nagedy-logo--invert .Nagedy-logo__icon [data-fill] {
+        fill: var(--Nagedy-white);
+      }
+
+      .demo-wrap {
+        display: grid;
+        gap: 16px;
+        padding: 16px;
+        background: #f8f8f8;
+      }
+
+      .demo-row {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .demo-box {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        border-radius: 10px;
+        background: #fff;
+        border: 1px solid #e9e9e9;
+      }
+
+      .demo-dark {
+        background: var(--Nagedy-purple-dark);
+        border-color: transparent;
+      }
+
+      .demo-title {
+        font: 600 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+        color: #444;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-wrap">
+      <div class="demo-title">Primary usage (56px - gold):</div>
+      <div class="demo-row">
+        <a href="#" class="Nagedy-logo Nagedy-logo--gold" aria-label="Nagedy">
+          <svg class="Nagedy-logo__icon" width="56" height="56" viewBox="0 0 128 128" role="img" aria-label="Nagedy monogram">
+            <g data-fill>
+              <path d="M18 22 L64 10 L64 84 Q64 87 62 89 L34 114 Q32.5 115.5 31 115.5 Q28.5 115.5 28.5 112.5 L28.5 46 L18 35 Z"></path>
+              <path d="M74 22 L102 12 L112 22 L112 84 Q112 86.5 110.5 88.5 L82 116 L74 123 Z"></path>
+              <rect x="66" y="40" width="8" height="22" rx="2" transform="skewX(-15)"></rect>
+            </g>
+          </svg>
+          <span class="Nagedy-logo__text">Nagedy</span>
+        </a>
+      </div>
+
+      <div class="demo-title">Alternative sizes (32px and 36px) with color variations:</div>
+      <div class="demo-row">
+        <div class="demo-box">
+          <div class="Nagedy-logo Nagedy-logo--purple" aria-label="Nagedy 32px">
+            <svg class="Nagedy-logo__icon" width="32" height="32" viewBox="0 0 128 128" role="img" aria-label="Nagedy monogram">
+              <g data-fill>
+                <path d="M18 22 L64 10 L64 84 Q64 87 62 89 L34 114 Q32.5 115.5 31 115.5 Q28.5 115.5 28.5 112.5 L28.5 46 L18 35 Z"></path>
+                <path d="M74 22 L102 12 L112 22 L112 84 Q112 86.5 110.5 88.5 L82 116 L74 123 Z"></path>
+                <rect x="66" y="40" width="8" height="22" rx="2" transform="skewX(-15)"></rect>
+              </g>
+            </svg>
+            <span class="Nagedy-logo__text" style="font-size: 18px">Nagedy</span>
+          </div>
+        </div>
+
+        <div class="demo-box demo-dark">
+          <div class="Nagedy-logo Nagedy-logo--invert" aria-label="Nagedy inverted version">
+            <svg class="Nagedy-logo__icon" width="36" height="36" viewBox="0 0 128 128" role="img" aria-label="Nagedy monogram">
+              <g data-fill>
+                <path d="M18 22 L64 10 L64 84 Q64 87 62 89 L34 114 Q32.5 115.5 31 115.5 Q28.5 115.5 28.5 112.5 L28.5 46 L18 35 Z"></path>
+                <path d="M74 22 L102 12 L112 22 L112 84 Q112 86.5 110.5 88.5 L82 116 L74 123 Z"></path>
+                <rect x="66" y="40" width="8" height="22" rx="2" transform="skewX(-15)"></rect>
+              </g>
+            </svg>
+            <span class="Nagedy-logo__text">Nagedy</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-title">Icon only:</div>
+      <div class="demo-row">
+        <div class="demo-box">
+          <span class="Nagedy-logo Nagedy-logo--gold" aria-label="Nagedy icon">
+            <svg class="Nagedy-logo__icon" width="40" height="40" viewBox="0 0 128 128" role="img" aria-label="Nagedy monogram">
+              <g data-fill>
+                <path d="M18 22 L64 10 L64 84 Q64 87 62 89 L34 114 Q32.5 115.5 31 115.5 Q28.5 115.5 28.5 112.5 L28.5 46 L18 35 Z"></path>
+                <path d="M74 22 L102 12 L112 22 L112 84 Q112 86.5 110.5 88.5 L82 116 L74 123 Z"></path>
+                <rect x="66" y="40" width="8" height="22" rx="2" transform="skewX(-15)"></rect>
+              </g>
+            </svg>
+          </span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
