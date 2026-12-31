@@ -2,8 +2,8 @@
   "name": "web-creator",
   "version": "1.0.0",
   "scripts": {
-    "dev": "node init && node scripts/build.mjs",
-    "build": "node init && node scripts/build.mjs --production"
+    "dev": "node scripts/build.mjs",
+    "build": "node scripts/build.mjs --production"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.0.1",
